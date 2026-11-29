@@ -1,0 +1,11 @@
+{
+  "name": "yamlreel",
+  "owner": {"name": "Nitin Sijwali"},
+  "plugins": [{
+    "name": "yamlreel-video-skills",
+    "description": "Write a YAML spec, direct it, render it locally with yamlreel: Shorts, explainers, code tips.",
+    "source": "./",
+    "strict": false,
+    "skills": ["./yamlreel/skills/yamlreel-video-skills"]
+  }]
+}

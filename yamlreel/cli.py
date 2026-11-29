@@ -1,4 +1,4 @@
-"""Command line interface: yamlreel render|validate|script|check-voice|init|story|config|music|audit|polish."""
+"""Command line interface: yamlreel render|validate|script|check-voice|init|story|config|skill|music|audit|polish."""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +23,7 @@ from .config import CONFIG_FILENAME, config_base, Config, ConfigError, load_conf
 from .voice import VoiceError, VoiceServer
 from .render import MAX_CONTACT_FRAMES, RenderError, Runtime, make_plan, only_label, render, share_copy
 from . import proclife
+from . import skillbundle
 from .proclife import Deadlines
 from .safety import UnsafeInput, resolve_local
 from .signalexit import exit_on_signals
@@ -320,6 +321,26 @@ def cmd_config(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_skill(args: argparse.Namespace) -> int:
+    try:
+        if args.action == "path":
+            print(skillbundle.skill_dir())
+            return 0
+        target = skillbundle.install(Path(args.dest), args.force)
+    except FileExistsError as e:
+        print(e, file=sys.stderr)
+        return 2
+    except skillbundle.ReplaceRefused as e:
+        print(e, file=sys.stderr)
+        return 2
+    except (skillbundle.SkillError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(f"installed {target}")
+    print("start a new agent session to load it")
+    return 0
+
+
 def cmd_music(args: argparse.Namespace) -> int:
     music = music_mod
     defaults = music.STYLE_DEFAULTS[args.style]
@@ -421,6 +442,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--user", action="store_true", help="with init: write the user config (~/.config/yamlreel/config.yaml)")
     c.add_argument("--force", action="store_true")
     c.set_defaults(fn=cmd_config)
+    sk = sub.add_parser("skill", help="the bundled agent skill: print its folder, or copy it where your agent looks")
+    sk.add_argument("action", choices=["path", "install"])
+    sk.add_argument("--dest", default="~/.claude/skills", help="with install: the skills folder to install into")
+    sk.add_argument("--force", action="store_true", help="with install: replace an existing copy")
+    sk.set_defaults(fn=cmd_skill)
     m = sub.add_parser("music", help="generate a music track on its own")
     m.add_argument("--style", choices=sorted(music_mod.STYLE_DEFAULTS), default="koto")
     m.add_argument("--seconds", type=float, default=20)

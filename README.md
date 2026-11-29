@@ -97,6 +97,30 @@ yamlreel render cache-stampede-45s.yaml --no-voice
 
 </details>
 
+## Make videos with an AI agent
+
+yamlreel ships an agent skill, `yamlreel-video-skills`. It needs yamlreel 0.3.7 or newer; until that is on PyPI, install
+from GitHub: `pip install "yamlreel[ffmpeg] @ git+https://github.com/nsijwali/yamlreel"`. It has the agent plan the hook, pacing and facts, write the spec,
+render a preview, look at the contact sheet, and hand back the video and its share copy.
+
+```bash
+pip install "yamlreel[ffmpeg]"
+yamlreel skill install                          # Claude Code: ~/.claude/skills/yamlreel-video-skills
+yamlreel skill install --dest .claude/skills    # this project only
+yamlreel skill install --dest ~/.agents/skills  # other agents
+npx skills add nsijwali/yamlreel                # without pip: any skills-compatible agent
+```
+
+In Claude Code you can add it as a plugin instead. Type these inside Claude Code, not in a shell:
+
+```text
+/plugin marketplace add nsijwali/yamlreel
+/plugin install yamlreel-video-skills@yamlreel
+```
+
+Keep one copy: two folders with the same name load twice. After upgrading yamlreel, run `yamlreel skill install --force`
+to refresh the copy; it refuses a copy that sits inside a git repository (such as `--dest .claude/skills` in a project), so remove that folder first. `yamlreel skill path` prints where the bundled skill lives.
+
 ## Word-by-word subtitles
 
 Add `subtitles: true` and every narrated scene gets burned-in captions that show three to five words at a time,
@@ -289,6 +313,7 @@ profile vertical: 13.2s for 40.5s of video (3.1x real time, 1215 frames)
 | `yamlreel validate <spec>` | Checks a spec and prints its scene count, length and how many scenes are narrated and subtitled, without rendering. |
 | `yamlreel render <spec>` | Renders. Useful flags: `--preview`, `--out DIR`, `--format vertical\|landscape\|square\|all`, `--music koto\|ambient\|lofi\|pulse\|piano\|none\|file.mp3`, `--fps N`, `--contact-frames N`, `--only N,A-B`, `--profile`, `--no-voice`, `--voice-url URL`, `--read-screen`, `--allow-path DIR`, `--allow-private-hosts`. |
 | `yamlreel config init [--user]` / `config show` | Writes a starter config, or shows the merged settings and the files they came from. |
+| `yamlreel skill path\|install [--dest DIR] [--force]` | Prints where the bundled agent skill is, or copies it to `DIR/yamlreel-video-skills` (default `~/.claude/skills`); see [Make videos with an AI agent](#make-videos-with-an-ai-agent). |
 | `yamlreel music --style lofi --seconds 30 --out track.wav` | Generates a music track on its own (`--style`, `--bpm`, `--root`, `--scale`, `--seed`; the style supplies the defaults). |
 | `yamlreel audit <video> [--target-lufs -14] [--strict]` | Optional add-on: checks a finished video's loudness, true peak, loop and short-form format; see [Polish add-on](#polish-add-on-optional). |
 | `yamlreel polish <video> [--sfx EVENTS.yaml] [--loudness LUFS] [--out FILE]` | Optional add-on: mixes timed sound effects into a finished video and/or normalises its loudness. |

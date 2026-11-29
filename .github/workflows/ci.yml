@@ -32,6 +32,7 @@ jobs:
           pip install build twine
           python -m build
           twine check --strict dist/*
+          python ci/check_wheel_skill.py dist/*.whl
 
   # The tested snapshot in ci/constraints.txt, so a new dependency release cannot be the only thing that changed.
   constraints:
