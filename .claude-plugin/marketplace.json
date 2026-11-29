@@ -1,0 +1,12 @@
+{
+  "name": "yamlreel",
+  "owner": {"name": "Nitin Sijwali"},
+  "metadata": {"description": "yamlreel's agent skill: turn a topic into a short video from a YAML spec, rendered locally."},
+  "plugins": [{
+    "name": "yamlreel-video-skills",
+    "description": "Write a YAML spec, direct it, render it locally with yamlreel: Shorts, explainers, code tips.",
+    "source": "./",
+    "strict": false,
+    "skills": ["./yamlreel/skills/yamlreel-video-skills"]
+  }]
+}

@@ -52,7 +52,9 @@ version = {attr = "yamlreel.__version__"}
 include = ["yamlreel*"]
 
 [tool.setuptools.package-data]
-yamlreel = ["templates/*.yaml", "lineart/*.js", "lineart/LICENSE-*"]
+yamlreel = ["templates/*.yaml", "lineart/*.js", "lineart/LICENSE-*",
+            "skills/yamlreel-video-skills/*.md", "skills/yamlreel-video-skills/references/*.md",
+            "skills/yamlreel-video-skills/scripts/*.py", "skills/yamlreel-video-skills/examples/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
