@@ -26,6 +26,7 @@ from urllib.parse import urlparse, urlunparse
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
+sys.dont_write_bytecode = True  # keep the skill folder clean: no __pycache__ beside the scripts
 from check_setup import candidates, find_yamlreel  # noqa: E402
 
 EXAMPLES_DIR = (SCRIPTS_DIR.parent / "examples").resolve()
