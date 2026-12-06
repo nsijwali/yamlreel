@@ -68,6 +68,10 @@ DELIVERY NOTES
 
 ## Facts and safety
 - Simplifying is fine, being wrong is not. Tell the user to fact-check before publishing.
+- Only claim what was actually done. Something the user tried is described with its real result, including what went
+  wrong. Something only read about is said to be untried, in narration and description. Numbers that change over time
+  carry their date.
+- Anything risky for the viewer to copy gets one short, plain safety line on screen and in the description.
 - Code examples use placeholders (`api_key = "YOUR_KEY"` passes the secret scan; real-looking values and `secret: <value with digits>` do not).
 - `meta.title` (under about 70 chars), `meta.description` (one sentence) and `meta.tags` (no `#`) feed `share-copy.txt`.
 - Keep `music.seed` fixed (for example 7) so re-renders are identical.

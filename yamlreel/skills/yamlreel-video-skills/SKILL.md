@@ -51,6 +51,8 @@ on PATH, call it by that full path.
 13. **Report.** Paths of each `video.mp4`, `poster.jpg` and `contact*.png`; the `share-copy.txt` text; the DECISION
     lines; the weakest scene; and what was measured, what was looked at, and what was not checked (for example "loudest
     moment on the payoff: placed, not measured"). Remind the user to fact-check. Publishing is the user's job.
+14. **Publishing kit**, only when the user asks for titles, thumbnails, a description or a Short cut-down: follow
+    `references/publishing-kit.md`.
 
 ## render.py exit codes and RESULT
 0 ok. 1 yamlreel error, timeout or OS error (stderr echoed). 2 preflight refused (the message says why). 3 preview
@@ -80,6 +82,7 @@ Themes: editorial, midnight, studio, sumi, washi
 | `references/polish.md` | the user asks for sound effects, louder audio or a loop check |
 | `references/voiceover.md` | the user wants a spoken voice |
 | `references/troubleshooting.md` | a command fails or a warning blocks the render |
+| `references/publishing-kit.md` | the user wants titles, thumbnails, a description, tags, chapters or a Short cut from a longer video |
 | `references/sources.md` | you need the credits and licence for the directing principles |
 
 ## Safety rules
