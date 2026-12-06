@@ -187,14 +187,25 @@ color`. `flash`: `node, at, text, color`. Do not draw two labelled edges on the 
 ## shot
 A screenshot of a public https URL or a local image next to the spec, with a slow camera move. A URL needs
 `pip install "yamlreel[capture]"` and `playwright install chromium`, which this skill does not set up: prefer local
-images. Fields: `source`, `title`, `fit: cover|card`, `zoom: [from, to]`, `focus: [x, y]`.
+images. Fields: `source`, `title`, `fit: cover|card`, `zoom: [from, to]`, `focus: [x, y]` (fractions of the
+source image, `[0, 0]` = top-left; the point the camera moves toward, which matters only once `zoom` is above 1), `focus_to: [x, y]` (where the focus drifts to by the end).
 ```yaml
 - type: shot
   source: https://example.com
   fit: card
-  zoom: [1.0, 1.2]
+  zoom: [1.0, 1.06]
+  focus: [0.45, 0.25]
   seconds: 5
 ```
+- Keep the move subtle: `zoom` ends at 1.08 or less on screenshots of pages and apps, and starts at 1.0. Measure
+  `focus` on the source image (not on the rendered frame) at the thing the narration names, so the zoom moves toward
+  it and never crops it off. A move nobody notices is right.
+- Use `fit: card` for UI and app screenshots (the whole image stays visible); `fit: cover` only for photos whose edges
+  carry nothing.
+- A full web page is unreadable in vertical. Crop the image to the part that matters before rendering, or show the
+  facts as a big-type image made for the frame (name, one number, one line) and keep the page for landscape.
+- Open every image before rendering. Dark screenshots (dark mode, dim photos, device screens) read darker in the frame: brighten
+  them first, and keep the original next to the edited copy.
 
 ## grid
 A matrix of cells (`#` foreground, `.` card, `o` accent) that is revealed, stained, loses cells and gets them back, with
@@ -255,6 +266,15 @@ Themes: editorial, midnight, studio, sumi, washi
 - `sumi`: dark ink, restrained.
 - `washi`: warm paper. Use it when cells or code must look printed (for example a scannable QR grid).
 - `editorial`: cream paper, ink black, burnt-orange accent, serif headings. Keep the accent for large text.
+- A custom theme keeps one theme's fonts and changes its colours. Name it under `themes:`, set `extends`, then select
+  it with `theme:`. Keep a series (part 1, part 2) on the same custom theme so the videos match.
+  ```yaml
+  themes:
+    series: {extends: studio, bg: "#0b1220", fg: "#e8eef8", muted: "#8c9bb4", accent: "#4f9dff", accent2: "#ffc457"}
+  theme: series
+  scenes:
+    - {type: type, text: Part two, seconds: 3}
+  ```
 
 Music styles: ambient, drive, koto, lofi, none, piano, pulse
 - Set it with `music: {style: lofi, seed: 7}`. A fixed `seed` keeps renders identical. `none` is silent.
