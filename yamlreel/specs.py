@@ -7,6 +7,7 @@ merged over the configuration. Unknown keys at any level are errors. Messages fo
 from __future__ import annotations
 
 import copy
+from difflib import get_close_matches
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -98,8 +99,9 @@ class SpecError(LocatedError):
 
 
 def suggest(key: str, allowed: Iterable[str]) -> str | None:
-    """Hook for "did you mean" hints on unknown keys (GitHub issue #13). Returns text to append, or None."""
-    return None
+    """Suggest one close allowed field, leaving unrelated names alone."""
+    matches = get_close_matches(key, sorted(allowed), n=1, cutoff=0.75)
+    return f"did you mean {matches[0]!r}?" if matches else None
 
 
 def _unknown_key(path: str, key: object, allowed: Iterable[str], what: str, exc: type[Exception] = SpecError,

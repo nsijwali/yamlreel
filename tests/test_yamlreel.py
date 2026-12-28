@@ -51,6 +51,8 @@ def spec_of(*scenes, **extra):
     ({"scenes": []}, "non-empty"),
     ({"scenes": [{"type": "nope"}]}, "unknown type"),
     ({"scenes": [{"type": "title"}]}, "missing title"),
+    ({"scenes": [{"type": "bullets", "item": ["a"]}]}, r"scenes\[0\]\.item: unknown field.*did you mean 'items'\?"),
+    ({"scenes": [{"type": "title", "title": "a", "secnds": 2}]}, r"scenes\[0\]\.secnds: unknown field.*did you mean 'seconds'\?"),
     ({"scenes": [{"type": "title", "title": "x", "seconds": -1}]}, "seconds must be"),
     ({"scenes": [{"type": "title", "title": "x"}], "theme": "neon"}, "theme"),
     ({"scenes": [{"type": "title", "title": "x"}], "formats": ["imax"]}, "format"),

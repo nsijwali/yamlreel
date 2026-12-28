@@ -702,11 +702,11 @@ def test_watermark_image_limit_is_a_named_constant(tmp_path, monkeypatch):
 
 # --- 8. the hint hook (issue #13) -----------------------------------------------------------------------
 
-def test_default_unknown_key_message_has_no_hint():
-    assert specs.suggest("titel", ["title"]) is None
+def test_unrelated_unknown_key_message_has_no_hint():
+    assert specs.suggest("unrelated", ["title"]) is None
     with pytest.raises(SpecError) as exc:
-        validate({"scenes": [{**TITLE, "titel": "y"}]})
-    assert not str(exc.value).endswith(")") and "(" not in str(exc.value)
+        validate({"scenes": [{**TITLE, "unrelated": "y"}]})
+    assert "did you mean" not in str(exc.value)
 
 
 def test_suggest_hook_text_is_appended(monkeypatch):
